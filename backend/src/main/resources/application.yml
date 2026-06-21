@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: iot-monitor
+  task:
+    scheduling:
+      pool:
+        size: 2
+
+influxdb:
+  url: http://localhost:8086
+  token: your-influxdb-token
+  org: iot-org
+  bucket: iot-data
+
+websocket:
+  device-timeout: 30000
+
+netty:
+  udp:
+    port: 9090
+    threads: 4
+    so_rcvbuf: 26214400
+
+reactor:
+  batch:
+    size: 500
+    interval: 100
+
+cors:
+  allowed-origins: "*"
+
+simulation:
+  device-count: 10000
+  report-interval: 10000
+  use-udp: true
